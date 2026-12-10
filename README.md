@@ -31,8 +31,8 @@ The small file runs on both ESP32-C3 boards: it finds out at start which screen 
 
 ## Installing
 
-Open the **[web installer](https://o-pen-net.github.io/peeker/)** in Chrome or Edge, plug the screen in with a USB-C
-data cable and click **Install the elf**. It picks the right version for your screen.
+Open the **[web installer](https://o-pen.net/door/install/)** in Chrome or Edge, plug the screen in with a USB-C
+data cable and click **Install Peeker**. It picks the right version for your screen.
 
 Or by hand: download the file for your screen from the [latest release](../../releases/latest), open the
 [Espressif web flasher](https://espressif.github.io/esptool-js/), click **Connect**, set the address to **0x0**,

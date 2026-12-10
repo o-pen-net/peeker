@@ -19,8 +19,9 @@ before visits. It also runs the programs here:
 Each program has its build line at the top of its file; for example
 `g++ -O2 -std=c++17 -Iinclude tests/radio_test.cpp -o radiotest && ./radiotest checks`.
 
-`regress.sh` needs g++, zlib, python3 and two older revisions of this repository (the tags `v1.9.0` and `pre-visits`,
-fetched if missing), and takes about three minutes. It builds everything with `-ffp-contract=off`, so the pictures
+`regress.sh` needs g++, zlib and python3. Two older states it compares with are kept as files in `tests/old/`:
+`pack0-1.9.0.bin` (the house as released in 1.9.0) and `pre-visits.tar.gz` (the simulator's sources and the house
+from just before visits). It takes about three minutes. It builds everything with `-ffp-contract=off`, so the pictures
 are the same on every machine. GitHub runs it on every push to main, before building the firmware. If you change how
 he looks on purpose, look at the result in the simulator, then `tools/regress.sh --update` and commit the new
 fingerprints.

@@ -3,11 +3,10 @@
 # picture with the fingerprints in tests/fingerprints.txt. Any change to how he looks or behaves shows up here.
 #   tools/regress.sh            check (exit 1 if anything differs)
 #   tools/regress.sh --update   write new fingerprints (only after looking at what changed and meaning it)
-# Needs g++, zlib and python3 (apt install g++ zlib1g-dev python3), and two older revisions of this repository, the
-# tags v1.9.0 and pre-visits (fetched from origin if this clone lacks them). Run from anywhere; takes a few minutes.
+# Needs g++, zlib and python3 (apt install g++ zlib1g-dev python3). The older house and the older firmware it compares
+# with are files in tests/old (see tests/README.md). Run from anywhere; takes a few minutes.
 set -e
 cd "$(dirname "$0")/.."
-DEPTH=; [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = true ] && DEPTH="--depth 1"     # (a full clone stays full)
 # Every program here is built with -ffp-contract=off. Some machines' compilers build for a processor level that has
 # fused multiply-add (GitHub's do), and then join a multiply and an add into one step that rounds once instead of
 # twice: the door swing's floats came out a last bit different, and a pixel with them. Without the joining, the
@@ -146,8 +145,7 @@ PEEKER_VISIT=leave@24 "$OUT/sim160" 70 10 7 39 240 d555 600 0.0166 raw 2>"$OUT/s
 echo "visitseek_160 $(awk '/wants to visit/ { late = ($2 + 0 > 24000) } /: parked/ { p = 1 } END { print !late ? "NOT_REFUSED_FIRST" : p ? "parks" : "NEVER_PARKS" }' "$OUT/seek.log")" >> "$NEW"
 # a door updated over Wi-Fi keeps the house pack it had until the new one is sent: the 1.9.0 house must still run
 # (without colour tags, so in his own colours whatever look is chosen)
-OLD0="$OUT/pack0_v1.9.0.bin"
-git show v1.9.0:packs/pack0.bin > "$OLD0" 2>/dev/null || { git fetch -q $DEPTH origin refs/tags/v1.9.0:refs/tags/v1.9.0 && git show v1.9.0:packs/pack0.bin > "$OLD0"; }
+OLD0=tests/old/pack0-1.9.0.bin
 for sz in 160 240; do
   r=$(PEEKER_LOOK=2,1 PEEKER_PACKS="$OLD0" "$OUT/sim$sz" 300 10 7 39 1000 e3f97c 600 0.0166 raw 2>&1 >/dev/null | grep -c . || true)
   d=$(PEEKER_PACKS="$OLD0" "$OUT/sim$sz" 300 10 7 39 1000 e3f97c 600 0.0166 raw 2>/dev/null | md5sum | cut -c1-16)
@@ -166,11 +164,10 @@ echo "damaged_crc $([ "$r" = 1 ] && echo refused || echo ACCEPTED)" >> "$NEW"
 (for sz in 160 240; do "$OUT/sim$sz" doorgeom; done) > "$OUT/doorgeom.txt"
 python3 tools/doorview.py check "$OUT/doorgeom.txt" >> "$NEW"
 for sz in 160 240; do echo "door_$sz $(PEEKER_DOOR=3 "$OUT/sim$sz" 11 30 3 39 1000 - 600 0.0166 raw 2>/dev/null | md5sum | cut -c1-16)" >> "$NEW"; done
-# a door that gets the new house pack before its new firmware (the tag pre-visits is the firmware before visits):
+# a door that gets the new house pack before its new firmware (tests/old/pre-visits.tar.gz is the firmware before visits):
 # the pack must run there and look exactly as the pack it replaces
 PREV="$OUT/prevfw"; rm -rf "$PREV"; mkdir -p "$PREV"
-git rev-parse -q --verify "pre-visits^{commit}" > /dev/null 2>&1 || git fetch -q $DEPTH origin refs/tags/pre-visits:refs/tags/pre-visits 2>/dev/null || true
-if git archive pre-visits include tools/sim.cpp lib packs/pack0.bin 2>/dev/null | tar -x -C "$PREV" 2>/dev/null; then
+if tar -xzf tests/old/pre-visits.tar.gz -C "$PREV" --strip-components=1 2>/dev/null; then
   for sz in 160 240; do
     x=; [ $sz = 240 ] && x=-DELF_XL
     g++ -O2 $FP $x -I"$PREV/include" -I"$PREV/lib/qrcodegen" "$PREV/tools/sim.cpp" "$OUT/pkqr.o" -lz -o "$PREV/sim$sz"
@@ -189,7 +186,7 @@ if git archive pre-visits include tools/sim.cpp lib packs/pack0.bin 2>/dev/null 
   # an older door hears a hello that carries a visit section: it must read it exactly as this firmware does (it skips the tail)
   g++ -O2 $FP -std=c++17 -I"$PREV/include" tests/hello_read.cpp -o "$OUT/hello_old"; g++ -O2 $FP -std=c++17 -Iinclude tests/hello_read.cpp -o "$OUT/hello_new"
   echo "hello_visit_oldfw $([ "$("$OUT/hello_old" tests/radio/hello_visit.hex)" = "$("$OUT/hello_new" tests/radio/hello_visit.hex)" ] && "$OUT/hello_new" tests/radio/hello_visit.hex | grep -q "read 0 name Juniper pairs 1 row 0" && echo same || echo DIFFERS)" >> "$NEW"
-else echo "prevfw MISSING: the tag pre-visits is not in this clone and could not be fetched from origin" >> "$NEW"; fi
+else echo "prevfw MISSING: tests/old/pre-visits.tar.gz could not be unpacked" >> "$NEW"; fi
 # every one of his activities, asked to host at every 0.2 s through it: READY within 20 s (tests/host_ready.cpp)
 g++ -O2 $FP -Iinclude tests/host_ready.cpp -lz -o "$OUT/host_ready"
 "$OUT/host_ready" quiet >> "$NEW"

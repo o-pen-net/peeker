@@ -1,5 +1,5 @@
 // Reads a hello from a hex file with whichever radio.h it is built against, and prints what it made of it. regress.sh
-// builds it twice, with this radio.h and with the one from before visits (the tag pre-visits): an older door must read
+// builds it twice, with this radio.h and with the one from before visits (tests/old/pre-visits.tar.gz): an older door must read
 // a hello that carries a visit section exactly as it reads one without (it skips the tail).
 // The first line is the file's hello as it is. Then the same hello in four shapes, each beside its twin without the
 // section: one pair (the file's, 74 and 58 bytes), eight pairs (144 and 128, the longest hello a door sends), and none

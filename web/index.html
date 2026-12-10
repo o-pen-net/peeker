@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peeker: install the elf</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root { --red: #b01712; --cream: #f4f1e8; --ink: #2b1d14; }
+  body { margin: 0; background: #241712; color: var(--cream); font: 17px/1.55 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 40px 22px 60px; text-align: center; }
+  h1 { font-size: 40px; margin: 10px 0 4px; letter-spacing: 0.5px; }
+  .sub { color: #e2c9a6; margin: 0 0 26px; }
+  .porthole { width: 220px; height: 220px; border-radius: 50%; border: 10px solid #e3b21c; box-shadow: 0 10px 40px #0008; image-rendering: pixelated; }
+  esp-web-install-button { display: block; margin: 30px 0 8px; }
+  esp-web-install-button button[slot="activate"] { font: 600 19px/1 inherit; background: var(--red); color: #fff; border: 0; border-radius: 999px; padding: 16px 34px; cursor: pointer; box-shadow: 0 4px 0 #6d0d0a; }
+  .note { font-size: 14px; color: #c9b39a; }
+  ol { text-align: left; background: #2f2019; border-radius: 12px; padding: 18px 22px 18px 44px; margin-top: 30px; }
+  li { margin: 6px 0; }
+  a { color: #f0c75e; }
+  code { background: #3a2a21; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="porthole" src="porthole.gif" alt="The elf at the porthole">
+  <h1>Peeker</h1>
+  <p class="sub">An elf who lives behind a round screen.</p>
+
+  <esp-web-install-button manifest="manifest.json">
+    <button slot="activate">Install the elf</button>
+    <span slot="unsupported">Your browser can't talk to USB devices. Open this page in Chrome or Edge on a computer.</span>
+    <span slot="not-allowed">This page has to be opened over https.</span>
+  </esp-web-install-button>
+  <p class="note">Works with every screen: it checks which one you've plugged in and installs the right version.</p>
+
+  <ol>
+    <li>Plug the screen into your computer with a USB-C data cable.</li>
+    <li>Click <b>Install the elf</b> and pick the port that appears.</li>
+    <li>When it's done, the screen shows <b>SETUP</b>. On your phone, join the Wi-Fi <b>Peeker</b> (small screen) or
+        <b>PeekerXL</b> (XL screen) with the password on the screen, then pick your home Wi-Fi and time zone.</li>
+  </ol>
+  <p class="note">Won't connect? Hold BOOT, tap RESET, let go of BOOT and try again. On Windows the XL screen may need WCH's CH343 USB driver.<br>
+     Version VERSION &middot; <a href="https://github.com/larkzor/peeker">source and manual downloads on GitHub</a></p>
+</main>
+</body>
+</html>

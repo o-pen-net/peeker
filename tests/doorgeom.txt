@@ -1,0 +1,46 @@
+160 0: R@0 shift 0
+160 5: R@0 shift 12
+160 10: R@0 shift 25
+160 15: R@0 shift 38
+160 20: R@0 V@149 shift 51
+160 25: R@0 V@131 shift 64
+160 30: R@0 V@115 shift 77
+160 35: R@0 V@101 shift 90
+160 40: R@0 V@88 T@146 W@158 shift 104
+160 45: R@0 V@76 T@128 W@139 shift 118
+160 50: R@0 V@64 T@112 W@123 shift 134
+160 55: R@0 V@53 T@99 W@108 shift 150
+160 60: R@0 V@42 T@86 W@95 shift 167
+160 65: R@0 V@30 T@74 W@82 O@145 shift 186
+160 70: R@0 V@18 T@62 W@70 O@130 shift 206
+160 75: R@0 V@6 T@51 W@59 O@117 shift 227
+160 80: V@0 T@39 W@47 O@104 shift 0
+160 85: V@0 T@28 W@36 O@92 shift 0
+160 90: V@0 T@16 W@24 O@80 shift 0
+160 95: V@0 T@4 W@12 O@68 shift 0
+160 100: W@0 O@56 shift 0
+160 105: W@0 O@43 shift 0
+160 110: W@0 O@30 shift 0
+240 0: R@0 shift 0
+240 5: R@0 shift 18
+240 10: R@0 shift 37
+240 15: R@0 shift 57
+240 20: R@0 V@224 shift 77
+240 25: R@0 V@197 shift 96
+240 30: R@0 V@173 shift 115
+240 35: R@0 V@152 shift 135
+240 40: R@0 V@133 T@219 W@238 shift 156
+240 45: R@0 V@114 T@192 W@209 shift 178
+240 50: R@0 V@97 T@169 W@184 shift 201
+240 55: R@0 V@79 T@148 W@162 shift 225
+240 60: R@0 V@62 T@129 W@142 shift 251
+240 65: R@0 V@45 T@110 W@123 O@217 shift 279
+240 70: R@0 V@28 T@93 W@105 O@196 shift 309
+240 75: R@0 V@9 T@76 W@88 O@176 shift 342
+240 80: V@0 T@59 W@71 O@157 shift 0
+240 85: V@0 T@42 W@53 O@138 shift 0
+240 90: V@0 T@24 W@36 O@120 shift 0
+240 95: V@0 T@6 W@18 O@102 shift 0
+240 100: W@0 O@83 shift 0
+240 105: W@0 O@64 shift 0
+240 110: W@0 O@44 shift 0

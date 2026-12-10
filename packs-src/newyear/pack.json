@@ -1,0 +1,22 @@
+{
+  "name": "newyear",
+  "clips": {
+    "BURST_GOLD":  { "frames": "art/burst_gold",  "fps": 10, "colours": "own" },
+    "BURST_RED":   { "frames": "art/burst_red",   "fps": 10, "colours": "own" },
+    "BURST_GREEN": { "frames": "art/burst_green", "fps": 10, "colours": "own" }
+  },
+  "activities": [
+    { "name": "Fireworks",
+      "dates": ["12-31", "01-01"], "hours": [17, 20], "weight": 3, "once_a_day": true,
+      "script": [
+        ["SHOT", "WIDE", 0], ["GO", 1280, 292], ["FACE", "NORTH"], ["SHOT", "MID", 90], ["CLIP", "IDLE_N", 1.5],
+        ["THING", 0, "BURST_GOLD", 1256, 180, "window"],
+        ["CUT", "NEAR", 1280, 150], ["WAIT", 2.2],
+        ["THING", 1, "BURST_RED", 1308, 172, "window"], ["WAIT", 1.7],
+        ["THING", 2, "BURST_GREEN", 1282, 188, "window"], ["WAIT", 2.6],
+        ["SHOT", "NEAR", 70], ["CLIP", "IDLE_N", 2.5],
+        ["CUT", "NEAR", 1280, 150], ["WAIT", 3.5],
+        ["GONE", -1], ["SIGN", 0, "Happy New Year!", 1280, 96, "banner"], ["FACE", "SOUTH"], ["CUT", "MID", 1280, 192], ["ONCE", "JUMP_S", 0], ["ONCE", "CHEER_S", 2.5], ["END"]
+      ] }
+  ]
+}

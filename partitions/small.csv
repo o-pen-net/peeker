@@ -1,0 +1,9 @@
+# Small door, ESP32-C3 with 4 MB flash. Two firmware slots (for updates) with the art packs between them; pack 0
+# (the house) is written into "packs" by the full image. Subtype 0x40 is ours: the firmware finds "packs" by name.
+# Name,   Type, SubType,  Offset,   Size
+nvs,      data, nvs,      0x9000,   0x5000,
+otadata,  data, ota,      0xe000,   0x2000,
+app0,     app,  ota_0,    0x10000,  0x170000,
+packs,    data, 0x40,     0x180000, 0x100000,
+app1,     app,  ota_1,    0x280000, 0x170000,
+coredump, data, coredump, 0x3F0000, 0x10000,

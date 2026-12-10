@@ -1,0 +1,6 @@
+secrets/
+.pio/
+dist/
+local.env
+art/hd/house_joined.png
+__pycache__/

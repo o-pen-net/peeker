@@ -1,0 +1,115 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  # the engine's regression test: the simulator plays fixed scenes and every picture must match tests/fingerprints.txt
+  regress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install g++ and zlib
+        run: sudo apt-get update -q && sudo apt-get install -y -q g++ zlib1g-dev
+      - name: Simulator scenes against the fingerprints
+        run: tools/regress.sh
+
+  firmware:
+    needs: regress
+    runs-on: ubuntu-latest
+    outputs:
+      ver: ${{ steps.build.outputs.ver }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Build both doors
+        id: build
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then VER="${GITHUB_REF_NAME#v}"; else VER="dev-${GITHUB_SHA::7}"; fi
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          NO_OTA=1 ./build.sh "$VER"
+          NO_OTA=1 ENV=peeker_xl ./build.sh "$VER"
+          mkdir -p release
+          cp "dist/peeker_${VER}_full.bin" "release/peeker-small-${VER}.bin"
+          cp "dist/peeker_xl_${VER}_full.bin" "release/peeker-xl-${VER}.bin"
+          ls -la release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: release/*.bin
+
+      - name: Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release/*.bin --title "Peeker $GITHUB_REF_NAME" --notes \
+          "The easiest way to install: the web installer (link in the README) picks the right file for your screen. To flash by hand, use peeker-small for the Waveshare ESP32-C3-LCD-0.71 (and the bare ESP32-C3-LCD-1.47) and peeker-xl for the ESP32-S3-Touch-LCD-1.28, at address 0x0. Updates over Wi-Fi are off in these files; build your own to use them."
+
+  # The web installer: one button that asks the plugged-in board which chip it has and flashes the matching file
+  # (ESP32-C3 -> small door or the bare 1.47 inch board, ESP32-S3 -> XL door). Published with every release, once the repository is public.
+  installer:
+    needs: firmware
+    if: github.ref_type == 'tag' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: site
+
+      - name: Make the installer page
+        env:
+          VER: ${{ needs.firmware.outputs.ver }}
+        run: |
+          sed "s/VERSION/$VER/" web/index.html > site/index.html
+          cp docs/porthole.gif site/
+          cat > site/manifest.json <<EOF
+          {
+            "name": "Peeker",
+            "version": "$VER",
+            "new_install_prompt_erase": true,
+            "builds": [
+              { "chipFamily": "ESP32-C3", "parts": [ { "path": "peeker-small-$VER.bin", "offset": 0 } ] },
+              { "chipFamily": "ESP32-S3", "parts": [ { "path": "peeker-xl-$VER.bin", "offset": 0 } ] }
+            ]
+          }
+          EOF
+          ls -la site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

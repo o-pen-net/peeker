@@ -29,6 +29,10 @@ on the screen's own chip; there's no app and no account.
 
 The small file runs on both ESP32-C3 boards: it finds out at start which screen it has.
 
+## Printing the door
+
+The print files for both doors and their bases are on [MakerWorld](https://makerworld.com/en/models/3638980-peeker).
+
 ## Installing
 
 Open the **[web installer](https://o-pen.net/door/install/)** in Chrome or Edge, plug the screen in with a USB-C

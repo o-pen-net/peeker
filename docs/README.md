@@ -23,7 +23,7 @@ When two doors are near each other, the elves visit. One of them finishes what h
 walks up to the glass and steps down out of sight; the front door swings open onto the snowy yard (the porthole is
 its window) and closes on a house without him, where only the cat stays. A moment later the friend's door opens the
 same way, and both elves come up from under its window: the guest in his own colours. They wave, then dance, play
-ball or tag, or build a toy together, which stays by the host's Christmas tree. After two to four minutes the host
+ball or tag, or build something together, which stays by the host's Christmas tree. After two to four minutes the host
 sees him off and he comes home the same way.
 
 - It starts by itself: the first visit two to five minutes after two doors have come near, then every 8 to 20

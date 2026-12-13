@@ -12,7 +12,7 @@ and seek, goes to bed in the evening, and every few minutes he comes up to the p
 <p align="center">
   <img src="docs/counting.gif" width="200" alt="Counting to ten">
   <img src="docs/hide_in_chest.gif" width="200" alt="Hiding in the chest">
-  <img src="docs/bedtime.gif" width="200" alt="Bedtime">
+  <img src="docs/bedtime.gif" width="200" alt="The elf asleep beside his cat">
 </p>
 
 He gets the time over Wi-Fi, so he eats and goes to bed by your clock, and the calendar on his wall counts the
@@ -50,8 +50,8 @@ choose the file and click **Program**. If it won't connect, hold BOOT, tap RESET
    password and choose your time zone.
 3. He restarts, joins your Wi-Fi and moves in.
 
-His own page is then at **http://peeker.local/** (small) or **http://peeker-xl.local/** (XL): bedtime, call him
-to the porthole, start an activity, turn the picture, friends and visits.
+His own page is then at **http://peeker.local/** (small) or **http://peeker-xl.local/** (XL): set the elf's schedule, call him
+to the porthole, start an activity, turn the picture, manage friends and visits.
 
 ## More
 
